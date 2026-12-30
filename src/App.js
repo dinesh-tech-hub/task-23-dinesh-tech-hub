@@ -134,29 +134,57 @@
 
 //1st program
 
-import React, { useState } from "react";
+// import React, { useState } from "react";
 
-import dataContext from './Module2/One/ThemeContext'
-import Nav from './Module2/One/Navbar';
-import Home from './Module2/One/Home';
-import Footer from './Module2/One/Footer';
+// import dataContext from './Module2/One/ThemeContext'
+// import Nav from './Module2/One/Navbar';
+// import Home from './Module2/One/Home';
+// import Footer from './Module2/One/Footer';
+
+// function App() {
+
+//     const [themedata, setThemedata] = useState("light");
+
+//     return (
+
+//         <dataContext.Provider value={{ themedata, setThemedata}}>
+
+//             <Nav />
+
+//             <Home />
+//             <Footer />
+
+//         </dataContext.Provider>
+
+//     );
+// }
+
+// export default App;
+
+
+
+
+
+//=====================
+//2nd program
+
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Home from './Module2/Two/Home';
+import Contact from './Module2/Two/Contact';
+import About from './Module2/Two/About';
 
 function App() {
-
-    const [themedata, setThemedata] = useState("light");
-
-    return (
-
-        <dataContext.Provider value={{ themedata, setThemedata}}>
-
-            <Nav />
-
-            <Home />
-            <Footer />
-
-        </dataContext.Provider>
-
-    );
+    return(
+        <BrowserRouter>
+        <Routes>
+            <Route path="/" element= {<Home />} />
+            <Route path="/about" element= {<About />} />
+            <Route path="/contact" element= {<Contact />} />
+        </Routes>
+        </BrowserRouter>
+    )
 }
 
-export default App;
+export default App
